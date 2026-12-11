@@ -4,6 +4,9 @@
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 ![MCP](https://img.shields.io/badge/MCP-20%20tools-6f42c1)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![Live demo](https://img.shields.io/badge/live%20demo-open%20dashboard-2ea44f)](https://omnichain-demo.onrender.com)
+
+**▶ Live demo: [omnichain-demo.onrender.com](https://omnichain-demo.onrender.com)**. Click around the full dashboard with made-up data, no sign-up. (Free hosting: if nobody has visited for a while, the first load takes about a minute.)
 
 An MCP (Model Context Protocol) server that gives an AI assistant such as Claude Desktop safe, structured access to a supply chain: supplier performance, cold-chain shipment logs, stock and expiry, warehouse picking, and purchase-order drafting that a human must approve.
 
