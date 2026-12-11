@@ -1,0 +1,36 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Tools
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Created when you run the app (rebuild with omnichain-reset / omnichain-train).
+# These hold your own data, passwords, API keys and email settings: never commit them.
+data/
+drafts/
+models/
+backups/
+*.db
+*.db-wal
+*.db-shm
+*.joblib
+*.log
+
+# Personal notes kept next to the code
+docs/resume_bullets.md
+
+# Secrets and OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+desktop.ini

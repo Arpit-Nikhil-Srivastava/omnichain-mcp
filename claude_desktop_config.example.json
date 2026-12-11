@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "omnichain-control-tower": {
+      "command": "C:\\path\\to\\omnichain-mcp\\.venv\\Scripts\\omnichain-mcp.exe",
+      "args": [],
+      "env": {
+        "OMNICHAIN_HOME": "C:\\path\\to\\omnichain-mcp"
+      }
+    }
+  }
+}

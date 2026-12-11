@@ -1,0 +1,36 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Seed database",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "omnichain.seed",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Train forecast model (+plot)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "omnichain.forecasting.train",
+      "args": ["--plot"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "MCP server (HTTP, debuggable)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "omnichain.server",
+      "args": ["--transport", "streamable-http"],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Demo walkthrough (offline)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/examples/demo_walkthrough.py",
+      "args": ["--offline"],
+      "console": "integratedTerminal"
+    }
+  ]
+}

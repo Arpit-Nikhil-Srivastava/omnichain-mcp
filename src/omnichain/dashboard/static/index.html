@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OmniChain</title>
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem("omnichain-theme") || "light"; } catch (e) {}
+  </script>
+  <link rel="preload" href="/static/fonts/hind-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231868db'/><path d='M8 17.5 13.5 23 24 10' stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+</head>
+<body>
+  <a class="skip" href="#view">Skip to content</a>
+  <div id="offline" role="alert" hidden></div>
+
+  <header class="topbar">
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu"><span class="ico" data-ico="menu"></span></button>
+    <a class="logo" href="#today" aria-label="OmniChain home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" /><path d="M8 17.5 13.5 23 24 10" /></svg>
+      <span>OmniChain</span>
+    </a>
+    <div class="org">
+      <span class="org-name">OmniChain Foods Pvt. Ltd.</span>
+      <span class="org-sub" data-i18n="org.sub">Nagpur · Gurugram</span>
+      <span class="demo-tag" data-i18n="org.demo">Demo data</span>
+    </div>
+    <button class="search-field" id="search-btn" aria-keyshortcuts="Control+K">
+      <span class="ico" data-ico="search"></span><span class="ph" data-i18n="top.searchPh">Search products, shipments, orders</span><kbd>Ctrl K</kbd>
+    </button>
+    <div class="top-actions">
+      <div class="seg" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="hi">हिं</button></div>
+      <button class="icon-btn" id="theme" aria-label="Theme"></button>
+      <button class="icon-btn" id="refresh" aria-label="Refresh"><span class="ico" data-ico="refresh"></span></button>
+      <button class="icon-btn bell" id="bell" aria-label="Notifications"><span class="ico" data-ico="bell"></span><span class="badge" id="bell-count" hidden></span></button>
+      <button class="icon-btn" id="help-btn" aria-label="Help"><span class="ico" data-ico="help"></span></button>
+      <button class="avatar-btn" id="avatar" aria-label="You"><span id="avatar-initials">OC</span></button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav id="nav" aria-label="Pages">
+      <button data-tab="today" class="active"><span class="ico" data-ico="home"></span><span class="label" data-i18n="nav.today">Dashboard</span><span class="pill" id="nav-today"></span></button>
+      <div class="group" data-i18n="grp.monitor">Inbound</div>
+      <button data-tab="shipments"><span class="ico" data-ico="truck"></span><span class="label" data-i18n="nav.shipments">Shipments</span></button>
+      <button data-tab="receive"><span class="ico" data-ico="scan"></span><span class="label" data-i18n="nav.receive">Receive a truck</span></button>
+      <button data-tab="map"><span class="ico" data-ico="map"></span><span class="label" data-i18n="nav.map">Route map</span></button>
+      <button data-tab="suppliers"><span class="ico" data-ico="factory"></span><span class="label" data-i18n="nav.suppliers">Suppliers</span></button>
+      <div class="group" data-i18n="grp.plan">Inventory</div>
+      <button data-tab="stock"><span class="ico" data-ico="boxes"></span><span class="label" data-i18n="nav.stock">Stock &amp; forecast</span></button>
+      <button data-tab="clearance"><span class="ico" data-ico="hourglass"></span><span class="label" data-i18n="nav.clearance">Expiry clearance</span><span class="pill amber" id="nav-clearance"></span></button>
+      <button data-tab="transfers"><span class="ico" data-ico="swap"></span><span class="label" data-i18n="nav.transfers">Transfers</span></button>
+      <button data-tab="counts"><span class="ico" data-ico="scan"></span><span class="label" data-i18n="nav.counts">Stock counts</span></button>
+      <button data-tab="writeoffs"><span class="ico" data-ico="block"></span><span class="label" data-i18n="nav.writeoffs">Write-offs</span></button>
+      <button data-tab="whatif"><span class="ico" data-ico="sliders"></span><span class="label" data-i18n="nav.whatif">What-if simulator</span></button>
+      <button data-tab="warehouse"><span class="ico" data-ico="route"></span><span class="label" data-i18n="nav.warehouse">Warehouse picking</span></button>
+      <div class="group" data-i18n="grp.sales">Sales</div>
+      <button data-tab="custorders"><span class="ico" data-ico="doc"></span><span class="label" data-i18n="nav.custorders">Customer orders</span></button>
+      <button data-tab="live"><span class="ico" data-ico="pulse"></span><span class="label" data-i18n="nav.live">Live sales</span></button>
+      <button data-tab="promise"><span class="ico" data-ico="handshake"></span><span class="label" data-i18n="nav.promise">Promise an order</span></button>
+      <div class="group" data-i18n="grp.decide">Purchases</div>
+      <button data-tab="orders"><span class="ico" data-ico="doc"></span><span class="label" data-i18n="nav.orders">Purchase orders</span><span class="pill amber" id="nav-orders"></span></button>
+      <button data-tab="plan"><span class="ico" data-ico="clock"></span><span class="label" data-i18n="nav.plan">Weekly purchase plan</span></button>
+      <button data-tab="claims"><span class="ico" data-ico="stamp"></span><span class="label" data-i18n="nav.claims">Supplier claims</span></button>
+      <div class="group" data-i18n="grp.planning">Planning</div>
+      <button data-tab="classes"><span class="ico" data-ico="target"></span><span class="label" data-i18n="nav.classes">Product classes</span></button>
+      <button data-tab="unusual"><span class="ico" data-ico="alert"></span><span class="label" data-i18n="nav.unusual">Unusual sales</span></button>
+      <button data-tab="newprod"><span class="ico" data-ico="plus"></span><span class="label" data-i18n="nav.newprod">New products</span></button>
+      <div class="group" data-i18n="grp.records">Reports</div>
+      <button data-tab="management"><span class="ico" data-ico="chart"></span><span class="label" data-i18n="nav.management">Management view</span></button>
+      <button data-tab="report"><span class="ico" data-ico="chart"></span><span class="label" data-i18n="nav.report">Daily report</span></button>
+      <button data-tab="accuracy"><span class="ico" data-ico="target"></span><span class="label" data-i18n="nav.accuracy">Forecast accuracy</span></button>
+      <button data-tab="activity"><span class="ico" data-ico="log"></span><span class="label" data-i18n="nav.activity">Activity log</span></button>
+      <button data-tab="settings"><span class="ico" data-ico="gear"></span><span class="label" data-i18n="nav.settings">Settings</span></button>
+      <button data-tab="import"><span class="ico" data-ico="download"></span><span class="label" data-i18n="nav.import">Import data</span></button>
+      <button data-tab="health"><span class="ico" data-ico="pulse"></span><span class="label" data-i18n="nav.health">System health</span></button>
+    </nav>
+
+    <main>
+      <div class="crumbs" id="crumbs"></div>
+      <header class="pagehead">
+        <h1 id="page-title">Dashboard</h1>
+        <div class="pagehead-right">
+          <span class="updated" id="updated"></span>
+          <div id="page-actions"></div>
+        </div>
+      </header>
+      <section id="view" aria-live="polite"></section>
+    </main>
+  </div>
+
+  <div id="toast" role="status"><span id="toast-msg"></span><button id="toast-btn" hidden></button></div>
+  <div id="tip" role="tooltip" hidden></div>
+  <div id="layer"></div>
+  <script src="/static/i18n.js"></script>
+  <script src="/static/app.js"></script>
+  <script src="/static/ops.js"></script>
+  <script src="/static/guide.js"></script>
+</body>
+</html>
