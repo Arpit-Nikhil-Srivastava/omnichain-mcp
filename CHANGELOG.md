@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — December 2026
+
+- Public live demo: `render.yaml` + `Dockerfile.demo` deploy the dashboard to Render's free plan in one click.
+- Public demo mode (`OMNICHAIN_PUBLIC_DEMO=1`): email, WhatsApp, sign-in setup, imports, backups and retraining are off, and a notice tells visitors the data is made up and resets on its own.
+- `omnichain-dashboard --host` to choose the address to listen on (for servers).
+
 ## 1.0.0 — December 2026 (first complete release)
 
 **For new users**

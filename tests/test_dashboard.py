@@ -168,3 +168,16 @@ def test_search_index_covers_everything(client):
 
 def test_report_includes_clearance(client):
     assert client.get("/api/report").json()["clearance"]["units_at_risk"] == client.get("/api/clearance").json()["totals"]["units_at_risk"]
+
+
+def test_public_demo_turns_off_outside_actions_only(client, monkeypatch):
+    monkeypatch.setenv("OMNICHAIN_PUBLIC_DEMO", "1")
+    assert client.get("/api/auth/me").json()["public_demo"] is True
+    for url in ("/api/email/test", "/api/whatsapp", "/api/auth/setup", "/api/users", "/api/import/apply", "/api/backup",
+                "/api/model/retrain"):
+        r = client.post(url, json={})
+        assert r.status_code == 403 and r.json()["demo"] is True, url
+    # Normal work still goes through
+    assert client.post("/api/settings", json={"values": {}, "by": "Visitor"}).status_code != 403
+    monkeypatch.delenv("OMNICHAIN_PUBLIC_DEMO")
+    assert client.get("/api/auth/me").json()["public_demo"] is False

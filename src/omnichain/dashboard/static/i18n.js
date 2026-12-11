@@ -590,6 +590,7 @@ Object.assign(I18N.hi, {
 Object.assign(I18N.en, {
   "nav.today": "Dashboard", "page.today": "Dashboard", "crumb.home": "Home",
   "grp.monitor": "Inbound", "grp.plan": "Inventory", "grp.decide": "Purchases", "grp.records": "Reports",
+  "demo.strip": "Public demo with made-up data: click anything, it resets on its own. Emails, WhatsApp, sign-in and imports are off here.",
   "org.sub": "Nagpur · Gurugram", "org.demo": "Demo data", "top.bell": "Notifications", "av.guest": "Guest", "av.name": "Change my name",
   "updated": "Updated {t}", "more": "More actions",
   "dash.attention": "Needs attention", "dash.updatedAuto": "Refreshes on its own",
@@ -608,6 +609,7 @@ Object.assign(I18N.en, {
 Object.assign(I18N.hi, {
   "nav.today": "डैशबोर्ड", "page.today": "डैशबोर्ड", "crumb.home": "होम",
   "grp.monitor": "आवक", "grp.plan": "इन्वेंटरी", "grp.decide": "ख़रीद", "grp.records": "रिपोर्ट",
+  "demo.strip": "काल्पनिक डेटा वाला सार्वजनिक डेमो: कुछ भी क्लिक करें, यह अपने-आप रीसेट हो जाता है। ईमेल, व्हाट्सऐप, साइन-इन और इम्पोर्ट यहाँ बंद हैं।",
   "org.sub": "नागपुर · गुरुग्राम", "org.demo": "डेमो डेटा", "top.bell": "सूचनाएँ", "av.guest": "अतिथि", "av.name": "मेरा नाम बदलें",
   "updated": "{t} पर अपडेट", "more": "और विकल्प",
   "dash.attention": "ध्यान चाहिए", "dash.updatedAuto": "अपने आप रिफ़्रेश होता है",

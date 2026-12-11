@@ -870,3 +870,9 @@ pre.code { max-width: 100%; }
 .q-item:hover { border-color: var(--brand); }
 .q-item svg { color: var(--brand); flex: none; width: 18px; height: 18px; }
 @media (max-width: 900px) { .st-grid { grid-template-columns: 1fr; } .g-steps { flex-direction: column; } }
+
+/* Hosted public demo notice */
+.demo-strip { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; padding: 8px 12px; border-radius: 8px;
+  background: var(--high-soft); color: var(--text); font-size: 13px; line-height: 1.4; }
+.demo-strip[hidden] { display: none; }
+.demo-strip svg { flex: none; width: 16px; height: 16px; color: var(--high); }

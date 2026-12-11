@@ -2682,6 +2682,11 @@ window.addEventListener("hashchange", fromHash);
   try { Object.assign(AUTH, await (await fetch("/api/auth/me")).json()); } catch { /* server down: the offline banner says so */ }
   if (document.readyState === "loading") await new Promise((r) => document.addEventListener("DOMContentLoaded", r));
   applyChrome();
+  if (AUTH.public_demo) {
+    const strip = document.getElementById("demo-strip");
+    strip.hidden = false;
+    strip.innerHTML = `${icon("help")}<span data-i18n="demo.strip">${t("demo.strip")}</span>`;
+  }
   if (AUTH.enabled && !AUTH.user) { showSignIn(); return; }
   fromHash();
   poll();

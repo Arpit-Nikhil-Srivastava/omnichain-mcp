@@ -35,6 +35,12 @@ def models_dir() -> Path:
     return home_dir() / "models"
 
 
+def public_demo() -> bool:
+    """True on the hosted public demo (OMNICHAIN_PUBLIC_DEMO=1): anyone can click around, so the few
+    actions that reach outside the app or lock others out are turned off (see dashboard.app.DEMO_BLOCKED)."""
+    return os.environ.get("OMNICHAIN_PUBLIC_DEMO") == "1"
+
+
 def today() -> date:
     """Business date. Uses local date so it matches what an Indian ops team sees."""
     frozen = os.environ.get("OMNICHAIN_TODAY")

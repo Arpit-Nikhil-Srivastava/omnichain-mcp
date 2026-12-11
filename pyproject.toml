@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "omnichain-mcp"
-version = "1.0.0"
+version = "1.0.1"
 description = "OmniChain Control Tower: an MCP server for supply chain visibility, cold-chain auditing, FEFO inventory forecasting, pick-route optimisation and human-approved purchase orders."
 readme = "README.md"
 requires-python = ">=3.11"

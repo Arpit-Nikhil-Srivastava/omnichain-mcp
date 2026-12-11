@@ -1,0 +1,9 @@
+# One-click public demo on Render (free plan): New > Blueprint > pick this repository.
+services:
+  - type: web
+    name: omnichain-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile.demo
+    healthCheckPath: /api/auth/me
+    autoDeploy: true

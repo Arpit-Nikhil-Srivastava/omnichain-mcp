@@ -51,7 +51,7 @@ The first visit asks your role and shows a short menu for it; **Start here** exp
 | **Real-business ready** | Sign-in with roles (warehouse, sales, manager, director, admin), import your own data from Excel or CSV, a management view for owners, a live sales API for shop billing systems, and demo data in three sizes (`--size small / medium / large`) |
 | **Day-to-day operations** | Customer orders (take, reserve, pick, dispatch) and returns, live sales, hub-to-hub transfers, stock counting on a phone, write-offs with approval, a weekly purchase plan within a budget, supplier claims, learned delivery times, ABC-XYZ product classes, unusual-sales alerts and forecasts for brand-new products |
 | **Visual dashboard** | 29 pages for people: plain-language alerts, receiving trucks on a phone with QR scanning, order promising, what-if simulator, route map, per-hub forecasts and transfers, expiry clearance, warehouse map, supplier trends and monthly reviews, safe approvals with undo, forecast accuracy, activity log, daily report, editable business rules, alerts by desktop pop-up, email and WhatsApp, system health. Guided tour, Ctrl+K search, sortable tables with Excel export, hover meanings for jargon. English/Hindi, light/dark, works on phone, updates live |
-| **231 tests** | Unit + end-to-end through the MCP protocol; run on a temp copy, never your real data |
+| **232 tests** | Unit + end-to-end through the MCP protocol; run on a temp copy, never your real data |
 
 ## The dashboard (for people)
 
@@ -279,7 +279,7 @@ pip install -e ".[dev]"
 
 omnichain-seed                      # build data\omnichain.db
 omnichain-train --plot              # train + backtest -> models\ (takes a few seconds)
-pytest                              # 231 tests
+pytest                              # 232 tests
 omnichain-dashboard                 # visual dashboard in your browser
 python examples\demo_walkthrough.py # full demo through MCP, no Claude needed
 ```
@@ -320,6 +320,10 @@ Or pick the **daily_briefing** prompt from the + menu.
 omnichain-mcp --transport streamable-http        # http://127.0.0.1:8000/mcp
 docker build -t omnichain-mcp . ; docker run -p 8000:8000 omnichain-mcp
 ```
+
+#### Public live demo (Render, free)
+
+`render.yaml` and `Dockerfile.demo` put the dashboard online: on [render.com](https://render.com) choose **New → Blueprint** and pick this repository. The image has the demo data and a trained model built in, with "today" fixed to the build date, so every restart starts from the same clean demo. With `OMNICHAIN_PUBLIC_DEMO=1`, sending email or WhatsApp, sign-in setup, imports, backups and retraining are turned off and a notice says so. On the free plan the demo sleeps after 15 minutes without visitors and takes about a minute to wake up.
 
 #### Reset to clean demo data
 
@@ -373,14 +377,15 @@ omnichain-mcp/
 │   ├── dashboard/           web dashboard: app.py, ops_api.py, humanize.py, static/ (HTML, CSS, app.js, ops.js)
 │   ├── forecasting/         features.py · models.py (candidates) · train.py (tournament) · predict.py · hubs.py · accuracy.py · auto.py (retraining)
 │   └── services/            suppliers · shipments · weather · inventory · transfers · clearance · picking · procurement · settings · activity · alerts · tasks · receiving · notify (email) · whatsapp · promise · users (sign-in) · importer · management · health · custorders · returns · pos (live sales) · transfer_runs · counts · writeoffs · weekly_plan · claims · leadtimes · classes · anomalies · newproducts
-├── tests/                   231 tests (temp DB, frozen date, mocked weather)
+├── tests/                   232 tests (temp DB, frozen date, mocked weather)
 ├── examples/demo_walkthrough.py
 ├── docs/                    screenshots, backtest chart, demo script
 ├── .github/workflows/       tests + lint on every push (Ubuntu and Windows)
 ├── CHANGELOG.md             what changed in each version
 ├── LICENSE                  MIT
 ├── THIRD_PARTY_NOTICES.md   bundled fonts and QR libraries
-├── Dockerfile
+├── Dockerfile               MCP server over HTTP
+├── Dockerfile.demo          public dashboard demo (with render.yaml)
 └── pyproject.toml
 ```
 

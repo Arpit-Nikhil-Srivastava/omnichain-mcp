@@ -824,6 +824,8 @@ class AuthMiddleware:
         from omnichain.services import users
         scope.setdefault("state", {})["user"] = None
         path, method = scope["path"], scope["method"]
+        if method == "POST" and config.public_demo() and path.startswith(DEMO_BLOCKED):
+            return await JSONResponse({"error": DEMO_BLOCKED_MSG, "demo": True}, 403)(scope, receive, send)
         if path.startswith("/api/") and not path.startswith("/api/v1/") and users.enabled():  # /api/v1: API keys
             user = users.read_token(Request(scope).cookies.get(COOKIE))
             scope["state"]["user"] = user
@@ -840,6 +842,13 @@ class AuthMiddleware:
 
 COOKIE = "oc_session"
 
+# Turned off on the hosted public demo: anything that sends messages, locks visitors out,
+# replaces the demo data for everyone or needs a lot of CPU.
+DEMO_BLOCKED = ("/api/auth/setup", "/api/auth/password", "/api/users", "/api/import/apply", "/api/model/retrain",
+                "/api/backup", "/api/email", "/api/whatsapp")
+DEMO_BLOCKED_MSG = ("This is turned off in the public demo. Download the project from GitHub to try it on your own "
+                    "computer.")
+
 
 def _session_response(data: dict, token: str | None) -> JSONResponse:
     from omnichain.services.users import SESSION_HOURS
@@ -853,7 +862,7 @@ def _session_response(data: dict, token: str | None) -> JSONResponse:
 
 async def auth_me(request: Request) -> JSONResponse:
     from omnichain.services import users
-    return JSONResponse({"enabled": users.enabled(), "user": request.state.user,
+    return JSONResponse({"enabled": users.enabled(), "user": request.state.user, "public_demo": config.public_demo(),
                          "roles": [{"role": r, "label": users.ROLE_LABELS[r]} for r in users.ROLES]})
 
 
@@ -1180,6 +1189,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Open the OmniChain dashboard in your browser.")
     parser.add_argument("--port", type=int, default=8050)
     parser.add_argument("--no-browser", action="store_true")
+    parser.add_argument("--host", default=None, help="Address to listen on, e.g. 0.0.0.0 on a server (default: this computer only)")
     parser.add_argument("--lan", action="store_true",
                         help="Also accept phones and other computers on the same Wi-Fi (for receiving trucks on a phone)")
     args = parser.parse_args()
@@ -1198,7 +1208,7 @@ def main() -> None:
         ip = _lan_ip()
         print(f"Phones on the same Wi-Fi can open: http://{ip or '<this computer IP>'}:{args.port}/#receive")
         print("Anyone on this network can open the dashboard while --lan is on. There is no sign-in yet.")
-    uvicorn.run(app, host="0.0.0.0" if args.lan else "127.0.0.1", port=args.port, log_level="warning")
+    uvicorn.run(app, host=args.host or ("0.0.0.0" if args.lan else "127.0.0.1"), port=args.port, log_level="warning")
 
 
 if __name__ == "__main__":

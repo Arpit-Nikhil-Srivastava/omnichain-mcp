@@ -1,0 +1,25 @@
+# Public live demo of the dashboard (used by render.yaml).
+# Demo data and the forecast model are built into the image, and "today" is fixed to the build date,
+# so every restart starts from the same clean demo, whatever visitors clicked before.
+#   docker build -f Dockerfile.demo -t omnichain-demo .
+#   docker run -p 10000:10000 omnichain-demo        -> http://localhost:10000
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    OMNICHAIN_HOME=/app \
+    OMNICHAIN_OFFLINE=1 \
+    OMNICHAIN_PUBLIC_DEMO=1
+
+WORKDIR /app
+COPY pyproject.toml README.md LICENSE THIRD_PARTY_NOTICES.md ./
+COPY src ./src
+RUN pip install --no-cache-dir .
+
+RUN date +%F > demo_date \
+ && export OMNICHAIN_TODAY="$(cat demo_date)" \
+ && omnichain-seed \
+ && omnichain-train
+
+EXPOSE 10000
+CMD ["sh", "-c", "OMNICHAIN_TODAY=$(cat /app/demo_date) exec omnichain-dashboard --host 0.0.0.0 --port ${PORT:-10000} --no-browser"]
